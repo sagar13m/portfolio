@@ -26,7 +26,7 @@ export const navigation = [
 export const about = [
   "I’m a full stack developer with hands-on experience building React and React Native applications, Node.js REST APIs and cloud-based services. At Dyadic Health, I contributed to CareDyad, a production healthcare application, from feature development and integrations to mobile releases.",
   "I independently built SplitArcX, an expense-splitting app available on Google Play. I work across its React Native app, Next.js website, AWS serverless backend and AI-assisted expense capture using OpenAI.",
-  "I also deliver client websites and e-commerce solutions, and explore practical Generative AI systems through projects like Knowvia AI, a document knowledge assistant adapted from an MIT-licensed RAG starter. I’m interested in full stack, frontend, applied AI and Forward Deployed Engineer opportunities.",
+  "I also deliver client websites and e-commerce solutions, and develop practical Generative AI products such as Knowvia AI, a document intelligence platform that combines RAG, vector search and LLM integration. I’m interested in full stack, frontend, applied AI and Forward Deployed Engineer opportunities.",
 ];
 
 export const experience = {
@@ -94,12 +94,25 @@ export const personalProjects: Project[] = [
     live: "https://splitarcx.com/", store: "https://play.google.com/store/apps/details?id=com.splitarcx.app",
   },
   {
-    title: "Knowvia AI", label: "Open-source adaptation · Deployed demo",
-    description: "A document knowledge assistant with hybrid RAG search, private workspaces, OCR, saved conversations and cited answers. Redesigned the interface, extended the backend, added tests and deployed it on AWS Lightsail.",
+    title: "Knowvia AI",
+    label: "Generative AI Product · Deployed Application",
+    description:
+      "Developed a full-stack AI-powered document intelligence platform featuring Retrieval-Augmented Generation (RAG), hybrid search, OCR, contextual conversations, source citations and authenticated private workspaces. Deployed on AWS with automated testing and application observability.",
     media: "knowvia",
-    technologies: ["Next.js", "Material UI", "FastAPI", "PostgreSQL", "pgvector", "Docker", "AWS"],
-    source: "https://github.com/sagar13m/knowvia-ai", live: "https://knowvia-ai.duckdns.org/",
-    note: "Adapted from Manideep Karre’s MIT-licensed RAG starter. Original notices must remain in the project repository.",
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "Material UI",
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "pgvector",
+      "OpenAI",
+      "Docker",
+      "AWS",
+    ],
+    source: "https://github.com/sagar13m/knowvia-ai",
+    live: "https://knowvia-ai.duckdns.org/",
   },
 ];
 

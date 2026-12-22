@@ -1,41 +1,173 @@
 # Sagar Reddy — Developer Portfolio
 
-Personalized adaptation of the supplied React, TypeScript, Tailwind CSS and Vite portfolio. Preserves the original name and title animation, API-style console, light/dark theme, skills orbit, case study layout, and pre-rendering workflow.
+### Full Stack Developer | Applied AI
 
-## Run locally
+A professional developer portfolio showcasing my experience in full-stack engineering, mobile application development, cloud infrastructure, Generative AI integration, and client-focused software solutions.
 
-Use Node.js 24 (or another version compatible with the template's dependencies).
+Built with React, TypeScript, Tailwind CSS, and Vite, the portfolio provides an interactive, responsive experience highlighting my professional contributions, independent products, technical skills, and engineering work.
 
-```powershell
+## Featured Projects
+
+| Project | Description | Links |
+|---|---|---|
+| SplitArcX | AI-powered expense splitting and financial management application | [Website](https://splitarcx.com/) · [Google Play](https://play.google.com/store/apps/details?id=com.splitarcx.app) |
+| Knowvia AI | Document intelligence platform featuring RAG, hybrid search, OCR and source-grounded answers | [Live Demo](https://knowvia-ai.duckdns.org/) · [GitHub](https://github.com/sagar13m/knowvia-ai) |
+
+### Client Projects
+
+- [Adharva Jewels](https://adharvajewels.com/) — Jewellery business website
+- [BlackBeads](https://blackbeads.in/) — E-commerce platform
+- [The First Craft](https://www.thefirstcraft.com/) — Business website
+- [Magantix Solutions](https://www.magantixsolutions.com/) — Corporate website
+
+## Portfolio Features
+
+- Responsive, mobile-friendly design
+- Interactive project showcases and screenshot galleries
+- Animated technical architecture illustrations
+- Professional experience and engineering case studies
+- Interactive technology and skills visualization
+- Light and dark theme support
+- Simulated API-style developer console
+- Downloadable resume
+- SEO metadata and structured data
+- Open Graph social sharing preview
+- Static HTML pre-rendering
+- GitHub Pages deployment support
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | React, TypeScript |
+| Styling | Tailwind CSS |
+| Animations | Framer Motion |
+| Icons | Lucide React, Simple Icons |
+| Build Tool | Vite |
+| Rendering | React Server Rendering, Static Pre-rendering |
+| Version Control | Git, GitHub |
+| Hosting Support | GitHub Pages |
+
+## Project Structure
+
+```text
+portfolio/
+├── app/
+│   ├── public/
+│   │   ├── assets/
+│   │   ├── og.png
+│   │   └── site.webmanifest
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── data/
+│   │   ├── lib/
+│   │   ├── sections/
+│   │   ├── App.tsx
+│   │   ├── index.css
+│   │   ├── entry-server.tsx
+│   │   └── main.tsx
+│   └── index.html
+├── scripts/
+│   ├── prerender.mjs
+│   └── release.mjs
+├── package.json
+├── package-lock.json
+├── tsconfig.json
+├── vite.config.ts
+└── README.md
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 24 or a compatible Node.js version
+- npm
+- Git
+
+### Install Dependencies
+
+```bash
 npm ci
+```
+
+### Start Development Server
+
+```bash
 npm run dev
 ```
 
-Open the local address printed by Vite, normally http://localhost:5173/.
+Open the application at:
 
-## Build
+```text
+http://localhost:5173
+```
 
-```powershell
+### Type Checking
+
+```bash
+npm run typecheck
+```
+
+### Production Build
+
+```bash
 npm run build
+```
+
+The production-ready application is generated in the `dist/` directory, including pre-rendered HTML.
+
+### Preview Production Build
+
+```bash
 npm run preview
 ```
 
-The production build is pre-rendered into dist/. The original template's generated root HTML and assets are not included, so no old personal data is accidentally published.
+## Deployment
 
-## Update content
+The portfolio supports static deployment through GitHub Pages.
 
-- Profile, experience, projects, skills and links: app/src/data/content.ts
-- Colors and animations: app/src/index.css
-- Resume: app/public/assets/Gunduboyina-Sagar-Reddy-Resume.pdf (unchanged supplied PDF; Knowvia AI is on the site but not listed in the resume yet)
-- Profile identity card: app/src/sections/About.tsx (replace initials with your own photograph if desired)
-- Page and social metadata: app/index.html; app/public/og.png
+Create the release build:
 
-The console displays simulated local portfolio data, not live API requests. Diagrams are conceptual illustrations. Verify links and resume contact details before publishing. Set an absolute Open Graph image URL after choosing your final public site URL.
+```bash
+npm run release
+```
 
-## GitHub Pages
+This command builds the application and copies the generated production files to the repository root.
 
-Run npm run release to build and copy the generated files to the repository root. Commit and push them to your own repository. Enable GitHub Pages from the main branch and root directory. Edit source under app/, not generated files.
+Configure GitHub Pages to deploy from the `main` branch and root directory.
 
-## Attribution and licensing
+## Content Management
 
-The supplied template was authored by Bibhab Mukhopadhyay (https://github.com/BIBHAB22/portfolio). The archive supplied did not include a license; obtain permission to publish or redistribute the adaptation if you do not already have it. The original author's personal photos, resume, project images and links are excluded from this adaptation. Knowvia AI adapts Manideep Karre's MIT-licensed RAG starter; required copyright and permission notices must be retained in the Knowvia repository.
+| Content | Location |
+|---|---|
+| Profile and professional experience | `app/src/data/content.ts` |
+| Projects and technical skills | `app/src/data/content.ts` |
+| UI sections | `app/src/sections/` |
+| Reusable components | `app/src/components/` |
+| Project screenshots and branding | `app/src/assets/` |
+| Global styling and animations | `app/src/index.css` |
+| Resume | `app/public/assets/` |
+| SEO metadata | `app/index.html` |
+| Social sharing image | `app/public/og.png` |
+
+## Developer
+
+**Gunduboyina Sagar Reddy**
+
+Full Stack Developer | Applied AI
+
+Hyderabad, India
+
+- GitHub: [sagar13m](https://github.com/sagar13m)
+- LinkedIn: [Gunduboyina Sagar Reddy](https://www.linkedin.com/in/gunduboyina-sagar-reddy/)
+- Email: [sagargunduboyina@gmail.com](mailto:sagargunduboyina@gmail.com)
+
+## Acknowledgements
+
+This portfolio is a personalized adaptation of the original portfolio template developed by [Bibhab Mukhopadhyay](https://github.com/BIBHAB22/portfolio).
+
+The recruitment-focused content, project showcases, personal branding, screenshots, and engineering descriptions have been customized to reflect my professional experience and independent work.
+
+Original template ownership and applicable licensing rights are respected.

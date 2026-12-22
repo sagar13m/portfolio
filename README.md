@@ -2,16 +2,22 @@
 
 ### Full Stack Developer | Applied AI
 
+[![Live Portfolio](https://img.shields.io/badge/Live-Portfolio-0078D4?style=for-the-badge&logo=github)](https://sagar13m.github.io/portfolio/)
+
 A professional developer portfolio showcasing my experience in full-stack engineering, mobile application development, cloud infrastructure, Generative AI integration, and client-focused software solutions.
 
-Built with React, TypeScript, Tailwind CSS, and Vite, the portfolio provides an interactive, responsive experience highlighting my professional contributions, independent products, technical skills, and engineering work.
+Built with React, TypeScript, Tailwind CSS, and Vite, the portfolio delivers an interactive, responsive experience highlighting my professional contributions, independent products, technical capabilities, and engineering work.
+
+## Live Portfolio
+
+**Website:** https://sagar13m.github.io/portfolio/
 
 ## Featured Projects
 
 | Project | Description | Links |
 |---|---|---|
-| SplitArcX | AI-powered expense splitting and financial management application | [Website](https://splitarcx.com/) · [Google Play](https://play.google.com/store/apps/details?id=com.splitarcx.app) |
-| Knowvia AI | Document intelligence platform featuring RAG, hybrid search, OCR and source-grounded answers | [Live Demo](https://knowvia-ai.duckdns.org/) · [GitHub](https://github.com/sagar13m/knowvia-ai) |
+| SplitArcX | AI-powered expense splitting and financial management application with voice input, receipt scanning and multi-currency support | [Website](https://splitarcx.com/) · [Google Play](https://play.google.com/store/apps/details?id=com.splitarcx.app) |
+| Knowvia AI | Document intelligence platform featuring Retrieval-Augmented Generation (RAG), hybrid search, OCR and source-grounded answers | [Live Demo](https://knowvia-ai.duckdns.org/) · [GitHub](https://github.com/sagar13m/knowvia-ai) |
 
 ### Client Projects
 
@@ -33,7 +39,7 @@ Built with React, TypeScript, Tailwind CSS, and Vite, the portfolio provides an 
 - SEO metadata and structured data
 - Open Graph social sharing preview
 - Static HTML pre-rendering
-- GitHub Pages deployment support
+- GitHub Pages deployment
 
 ## Technology Stack
 
@@ -46,7 +52,7 @@ Built with React, TypeScript, Tailwind CSS, and Vite, the portfolio provides an 
 | Build Tool | Vite |
 | Rendering | React Server Rendering, Static Pre-rendering |
 | Version Control | Git, GitHub |
-| Hosting Support | GitHub Pages |
+| Hosting | GitHub Pages |
 
 ## Project Structure
 
@@ -86,6 +92,13 @@ portfolio/
 - npm
 - Git
 
+### Clone the Repository
+
+```bash
+git clone https://github.com/sagar13m/portfolio.git
+cd portfolio
+```
+
 ### Install Dependencies
 
 ```bash
@@ -98,10 +111,10 @@ npm ci
 npm run dev
 ```
 
-Open the application at:
+Open the local URL displayed in the terminal, normally:
 
 ```text
-http://localhost:5173
+http://localhost:5173/portfolio/
 ```
 
 ### Type Checking
@@ -126,17 +139,47 @@ npm run preview
 
 ## Deployment
 
-The portfolio supports static deployment through GitHub Pages.
+The portfolio is hosted on GitHub Pages with HTTPS support.
 
-Create the release build:
+**Production URL:** https://sagar13m.github.io/portfolio/
 
-```bash
+The Vite configuration uses `/portfolio/` as its base path to ensure that assets, screenshots, fonts and resume links resolve correctly.
+
+### Generate Release Build
+
+For Windows PowerShell:
+
+```powershell
+$env:SITE_URL = "https://sagar13m.github.io/portfolio/"
 npm run release
 ```
 
-This command builds the application and copies the generated production files to the repository root.
+For Linux or macOS:
 
-Configure GitHub Pages to deploy from the `main` branch and root directory.
+```bash
+SITE_URL=https://sagar13m.github.io/portfolio/ npm run release
+```
+
+The release script builds the application, generates pre-rendered HTML, and copies the production files to the repository root.
+
+### GitHub Pages Configuration
+
+| Setting | Value |
+|---|---|
+| Deployment Source | Deploy from a branch |
+| Branch | main |
+| Publishing Directory | / (root) |
+| HTTPS | Enabled |
+
+### Publish Updates
+
+```bash
+git add .
+git commit -m "Update portfolio"
+git push origin main
+```
+
+GitHub Pages publishes the updated production files after a successful deployment.
 
 ## Content Management
 
@@ -160,6 +203,7 @@ Full Stack Developer | Applied AI
 
 Hyderabad, India
 
+- Portfolio: [sagar13m.github.io/portfolio](https://sagar13m.github.io/portfolio/)
 - GitHub: [sagar13m](https://github.com/sagar13m)
 - LinkedIn: [Gunduboyina Sagar Reddy](https://www.linkedin.com/in/gunduboyina-sagar-reddy/)
 - Email: [sagargunduboyina@gmail.com](mailto:sagargunduboyina@gmail.com)

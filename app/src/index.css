@@ -1,0 +1,438 @@
+@import "@fontsource-variable/schibsted-grotesk";
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg: #0b0a16;
+  --surface: #151329;
+  --line: #2e2a4d;
+  --text: #f1efff;
+  --muted: #b4afd0;
+  --accent: #a78bfa;
+  --on-accent: #170d35;
+  --glow: rgb(139 92 246 / .22);
+  --glow-cool: rgb(34 211 238 / .16);
+  --dot: rgb(241 239 255 / .12);
+  --band: #100e20;
+  --ok: #5fc98a;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7f6fd;
+  --surface: #ffffff;
+  --line: #e0dcf3;
+  --text: #1a1533;
+  --muted: #565075;
+  --accent: #5b34d6;
+  --on-accent: #ffffff;
+  --glow: rgb(124 58 237 / .14);
+  --glow-cool: rgb(8 145 178 / .13);
+  --dot: rgb(26 21 51 / .12);
+  --band: #eeecfa;
+  --ok: #23804a;
+}
+
+@theme inline {
+  --font-sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-band: var(--band);
+  --color-ok: var(--ok);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Hero: two lights drift slowly behind a dot grid that brightens near the pointer */
+.hero-light {
+  width: 60rem;
+  height: 44rem;
+  animation: drift 16s ease-in-out infinite alternate;
+}
+
+.hero-light-warm {
+  top: -8rem;
+  right: -14rem;
+  background: radial-gradient(closest-side, var(--glow), transparent);
+}
+
+.hero-light-cool {
+  bottom: -20rem;
+  left: -24rem;
+  background: radial-gradient(closest-side, var(--glow-cool), transparent);
+  animation-duration: 21s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes drift {
+  from {
+    transform: translate(-5rem, -3rem) scale(0.95);
+  }
+  to {
+    transform: translate(6rem, 5rem) scale(1.2);
+  }
+}
+
+/* Hero entrance */
+.letter {
+  animation: letter-in 0.75s cubic-bezier(0.2, 0.9, 0.25, 1.15) backwards;
+}
+
+/* Hidden until the page is interactive, so the typing starts from empty */
+.title-in {
+  animation: title-in 0.2s 1s backwards;
+}
+
+.caret {
+  display: inline-block;
+  width: 0.12em;
+  height: 1em;
+  margin-left: 0.1em;
+  vertical-align: -0.12em;
+  background: currentColor;
+  animation: caret 0.9s steps(1) infinite;
+}
+
+.rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+@keyframes letter-in {
+  from {
+    opacity: 0;
+    color: var(--accent);
+    transform: translateX(2.5em) rotate(12deg);
+  }
+  60% {
+    color: var(--accent);
+  }
+}
+
+@keyframes title-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+/* Backdrop behind the case study illustrations */
+.hero-backdrop {
+  background:
+    radial-gradient(45rem 32rem at 82% 35%, var(--glow), transparent 70%),
+    radial-gradient(40rem 30rem at 5% 100%, var(--glow-cool), transparent 70%);
+}
+
+.hero-dots {
+  background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px);
+  background-size: 26px 26px;
+  mask-image: linear-gradient(to bottom, #000 40%, transparent);
+}
+
+.hero-spot {
+  opacity: 0.55;
+  background-image: radial-gradient(var(--accent) 1.4px, transparent 1.4px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(13rem circle at var(--x, -20rem) var(--y, -20rem), #000, transparent);
+}
+
+/* Console: the timer bar advances to the next endpoint when it completes */
+.console-timer {
+  transform-origin: left;
+  animation: grow-x 5s linear;
+}
+
+.console:hover .console-timer,
+.console:focus-within .console-timer {
+  animation-play-state: paused;
+}
+
+.typed {
+  animation: typed 0.3s steps(var(--chars)) backwards;
+}
+
+@keyframes typed {
+  from {
+    max-width: 0;
+  }
+  to {
+    max-width: calc(var(--chars) * 1ch);
+  }
+}
+
+/* Skills orbit: rings turn while each logo counter-turns to stay upright */
+.orbit {
+  container-type: inline-size;
+}
+
+.orbit-ring {
+  animation: turn var(--turn) linear infinite var(--direction);
+}
+
+.orbit-slot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 9cqw;
+  height: 9cqw;
+  margin: -4.5cqw;
+  transform: rotate(var(--angle)) translateY(calc(-1 * var(--radius))) rotate(calc(-1 * var(--angle)));
+}
+
+.orbit-node {
+  animation: turn var(--turn) linear infinite var(--counter);
+  transition: opacity 0.3s ease, scale 0.2s ease, border-color 0.2s ease;
+}
+
+/* Hold still while someone is pointing at it */
+.orbit:hover .orbit-ring,
+.orbit:hover .orbit-node {
+  animation-play-state: paused;
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Case study illustrations */
+.hub-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hub-ring 2.2s ease-out infinite;
+}
+
+@keyframes hub-ring {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
+/* API routes light up one at a time */
+.route {
+  animation: route 4s ease-out infinite;
+}
+
+@keyframes route {
+  0% {
+    stroke: var(--accent);
+  }
+  25%,
+  100% {
+    stroke: var(--line);
+  }
+}
+
+/* Delivery steps fill in order, then start again */
+.step {
+  animation: step 6s linear infinite backwards;
+}
+
+@keyframes step {
+  0% {
+    fill: var(--surface);
+  }
+  5%,
+  45% {
+    fill: var(--accent);
+  }
+  50%,
+  100% {
+    fill: var(--surface);
+  }
+}
+
+/* Console response lines arrive one after another */
+.json-line {
+  animation: json-line 0.3s ease-out backwards;
+}
+
+@keyframes json-line {
+  from {
+    opacity: 0;
+    transform: translateX(-0.5rem);
+  }
+}
+
+/* Cards warm up on hover */
+.card {
+  position: relative;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* A soft light follows the pointer across the card */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(22rem circle at var(--x, 50%) var(--y, 50%), var(--glow), transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+@media (hover: hover) {
+  .card:hover::after {
+    opacity: 0.7;
+  }
+
+  .card:hover {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+    box-shadow: 0 18px 50px -20px var(--glow);
+  }
+}
+
+/* Data travelling along a path in the case study illustrations */
+.packet {
+  stroke-dasharray: 5 95;
+  stroke-dashoffset: 5;
+  animation: packet 4.5s linear infinite;
+}
+
+@keyframes packet {
+  to {
+    stroke-dashoffset: -95;
+  }
+}
+
+/* Scroll-linked motion. Browsers without support simply show the finished state. */
+.scroll-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress { display: block; transform-origin: left; animation: grow-x linear both; animation-timeline: scroll(root); }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .packet,
+  .hub-ring,
+  .console-timer,
+  .scroll-progress {
+    display: none;
+  }
+}
+
+.console { min-width: 0; }
+.console pre { overflow-wrap: anywhere; }
+
+.section-title::after {
+  content: ""; display: block; width: 4rem; height: 4px; margin-top: .75rem; border-radius: 9px;
+  background: linear-gradient(90deg, var(--accent), #22d3ee); transform-origin: left;
+  transition: scale .9s cubic-bezier(.2,.8,.2,1) .25s;
+}
+header.site { background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: blur(14px) saturate(1.4); }
+/* The blur makes the header a containing block, so the menu carries its own solid background */
+.btn { position: relative; overflow: hidden; }
+.btn::before {
+  content: ""; position: absolute; inset: 0; translate: -110% 0;
+  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / .35), transparent 70%);
+  transition: translate .6s ease;
+}
+.btn:hover::before { translate: 110% 0; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: scale(.97); }
+
+.to-top { transition: opacity .3s, translate .3s; bottom: max(1rem, env(safe-area-inset-bottom)); }
+.to-top[data-show="false"] { opacity: 0; translate: 0 1rem; visibility: hidden; }
+
+@media (max-width: 24rem) {
+  .orbit-node svg { width: 60%; height: 60%; }
+}
+
+.btn-primary { background-image: linear-gradient(110deg, var(--accent), color-mix(in srgb, var(--accent) 45%, #22d3ee)); }
+#top h1 [aria-hidden] .letter { color: color-mix(in srgb, var(--text) 82%, var(--accent)); }
+
+/* Phones: every action is a full-width or equal-width target */
+@media (max-width: 39.99rem) {
+  .actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .actions > * { width: 100%; justify-content: center; }
+  .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .625rem; }
+  .links > a, #top ul a, footer ul a { justify-content: center; border: 1px solid var(--line); border-radius: .5rem; padding-inline: .75rem; }
+  #top ul:has(a), footer ul:has(a) { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; width: 100%; }
+  .filters { display: grid; grid-template-columns: 1fr 1fr; }
+  .filters > button { padding-inline: .5rem; line-height: 1.25; }
+  .filters > button:first-child { grid-column: 1 / -1; }
+  ul[aria-label="Core technologies"] { display: grid; grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 39.99rem) {
+  #top ul:has(a) a, footer ul:has(a) a { width: 100%; }
+  .links { grid-template-columns: repeat(auto-fit, minmax(9.25rem, 1fr)); }
+  .links > a { white-space: nowrap; font-size: .9375rem; }
+  #contact button { width: 100%; }
+  #contact a .block:last-child { font-size: .9375rem; }
+}
